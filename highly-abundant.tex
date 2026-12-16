@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{accent}{RGB}{25,78,89}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}Highly abundant numbers}
+\fancyhead[R]{\small\color{accent}Research draft \enspace / \enspace 16 December 2026}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cost}{\mathcal L}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The largest prime factor of a\\[3pt] highly abundant number}
+\end{center}
+\begin{abstract}
+We show that the largest prime factor of a sufficiently large record holder for
+the sum of divisors occurs to the first power. We also bound that prime by
+$(2+o(1))\log n$. The proof replaces a divisor by a product of three primes in
+a prescribed short interval. A separate finite argument gives the first highly
+abundant number with no highly abundant prime multiple.
+\end{abstract}
+
+\section*{1. The questions of Alaoglu and Erd\H{o}s}
+Write $\sigma(n)=\sum_{d\mid n}d$, $R(n)=\sigma(n)/n$ and $P=P^+(n)$ for $n>1$.
+Call $n$ \emph{highly abundant} if $\sigma(m)<\sigma(n)$ for every $1\le m<n$.
+In 1944 Alaoglu and Erd\H{o}s \cite[pp.~464--465]{AE} asked whether
+$P\sim\log n$, or at least $P=O(\log n)$, and whether only finitely many such
+$n$ have $P^2\mid n$. Nicolas \cite[p.~234]{N} later highlighted the two questions about $P\sim\log n$ and $P^2\mid n$.
+The estimates of Alaoglu and Erd\H{o}s \cite[Thms.~19--20]{AE} give
+$P\ll (\log n)(\log\log n)^3$ and $P^3\nmid n$ for $n>216$.
+\begin{thm}\label{main}
+As $n$ tends to infinity through highly abundant numbers,
+\[
+   (1-o(1))\log n\le P^+(n)\le(2+o(1))\log n .
+\]
+For all sufficiently large such $n$, one has $P^+(n)^2\nmid n$.
+\end{thm}
+The argument gives neither the asymptotic equivalence nor a numerical cutoff.
+Throughout, $x=\log n$. All limits involving $n$ are along highly abundant
+numbers. We use $R(uv)\ge R(u)$ and $R(uv)\le R(u)R(v)$, both immediate on
+prime powers.
+
+The idea is to remove three prime factors, counting multiplicity, and
+insert three primes that do not divide $n$. The increase in $\log R$ from
+each new prime near $cx$ is about $1/(cx)$. Thus a replacement can contradict
+the record property only if we control the decrease in size on the same
+scale. Section 2 makes that decrease negligible. The use of three primes
+allows one to combine a uniform prime sum estimate with two mean squares.
+
+We first give a short proof of the amount of information about prime
+divisors needed below. Stronger bounds for fixed intervals occur in
+\cite[Lemma~6 and p.~464]{AE}.
+
+\begin{lem}\label{support}
+In every fixed interval $[a x,b x]$ with $0<a<b<1$, all but $o(x/\log x)$
+primes divide $n$. If $1<a<b$, only $o(x/\log x)$ primes there divide $n$.
+\end{lem}
+\begin{proof}
+Let $B=\operatorname{lcm}(1,\ldots,y)$, where $y$ is the largest integer with
+$\log B\le x-\sqrt x$. The prime number theorem gives $y\sim x$. Put
+$f(t)=-\log(1-1/t)$, $\lambda=f(y)/\log y$, and
+$\vartheta(y)=\sum_{p\le y}\log p$, with $p$ prime. Comparing $n$ with
+$B\lfloor n/B\rfloor$ gives
+\[
+ \sum_{p\mid n}f(p)\ge\log R(n)\ge\log R(B)-O(e^{-\sqrt x})
+ =\sum_{p\le y} f(p)+O(y^{-1/2}).
+\]
+Indeed for $p\le y$ the correction is $f(p^{1+\lfloor\log y/\log p\rfloor})$,
+which is $O(1/y)$ for $p\le\sqrt y$ and $O(p^{-2})$ otherwise.
+Since $\sum_{p\mid n}\log p\le x$, we obtain
+\[
+ \sum_{\substack{p\le y\\p\nmid n}}\!\!(f(p)-\lambda\log p)
+ +\sum_{\substack{p>y\\p\mid n}}\!\!(\lambda\log p-f(p))
+ \le O(y^{-1/2})+\lambda(x-\vartheta(y))=o(1/\log x).
+\]
+All summands are nonnegative, and in either fixed interval each is
+$\gg_{a,b}1/x$. This proves the lemma and the lower bound in Theorem~\ref{main}.
+\end{proof}
+
+\newpage
+\section*{2. A product of three primes}
+\begin{lem}\label{three}
+Let $x\to\infty$, $Y/x^3\to A>0$, and $c_1c_2c_3=A$ with $c_j>0$ fixed.
+From the primes exclude any $o(x/\log x)$ elements, possibly depending on $x$.
+There are distinct remaining primes $q_j=(c_j+o(1))x$ such that
+\[
+            0<\log\frac{Y}{q_1q_2q_3}=o(1/x).
+\]
+\end{lem}
+\begin{proof}
+Take nonnegative smooth weights $w_j$ supported in arbitrarily small compact
+neighbourhoods of $c_j$ in $(0,\infty)$ and positive at $c_j$. Write
+$L=\log x$ and
+\[
+ F_j(t)=\frac1x\sum_p (\log p)w_j(p/x)(p/x)^{it},
+ \qquad G_j(t)=\int_0^\infty w_j(v)v^{it}\dd v .
+\]
+Uniformly for $|t|\le x^2$ and any fixed $B>0$,
+\begin{equation}\label{twist}
+                F_j(t)=G_j(t)+O_B(L^{-B}).
+\end{equation}
+Here and below constants may depend on the weights. To verify \eqref{twist},
+include prime powers with von Mangoldt weights at cost $O(x^{-1/2}L^2)$.
+Writing $\widetilde w(s)=\int_0^\infty w(v)v^{s-1}\dd v$, Mellin inversion gives
+\[
+ \frac{1}{2\pi i}\int_{(1+1/L)}
+  -\frac{\zeta'}{\zeta}(s-it)\,\widetilde w_j(s)x^{s-1}\dd s .
+\]
+Truncate at $|\Im s|\le x^2$ and shift to $\Re s=1-L^{-3/4}$.
+The Vinogradov--Korobov region \cite[Thm.~1.1]{VK} is wider than $2L^{-3/4}$ up to
+height $3x^2$ for large $x$. The local partial fraction formula
+\cite[Thm.~9.6(A)]{T} and the bound of $O(L)$ zeros per unit interval give
+$\zeta'/\zeta=O(L^2)$ on the new line and horizontal segments at the shifted
+arguments (at bounded heights use the simple pole at $1$).
+The transform decays rapidly in vertical strips, so the residue $G_j(t)$
+is accompanied by an error $O(L^2e^{-L^{1/4}}+x^{-2})$.
+
+Fix $\eta>0$ and a nonzero nonnegative $\phi\in C_c^\infty((0,\eta))$.
+Weight each triple by the product of its three coefficients in $F_j(0)$
+and by $\phi(x\log(Y/(q_1q_2q_3)))$. By Fourier inversion its total weight,
+multiplied by $x$, is
+\[
+ \frac1{2\pi}\int_\R \widehat\phi(t/x)e^{it\log(Y/x^3)}
+                  \prod_{j=1}^3 F_j(-t)\dd t ,
+ \qquad \widehat\phi(u)=\int_\R\phi(v)e^{-iuv}\dd v .
+\]
+Beyond $x^2$ the integral is $o(1)$ by rapid decay. On $|t|\le x^2$ use
+\eqref{twist} with $B=10$. For $H_j=F_j$ or a subsum, expansion gives
+$\int_{-U}^U|H_j(t)|^2\dd t\ll UL/x+L^2$ for $U\ge1$.
+Indeed the coefficients have sum $O(1)$ and maximum $O(L/x)$, and the
+off-diagonal kernel is $O(x/|p-q|)$. Hence the weighted second moment
+with weight $|\widehat\phi(t/x)|$ is $O(L^2)$ by dyadic summation.
+By Cauchy--Schwarz replacing the three factors by $G_j$ costs $o(1)$.
+The limit is $\widehat\phi(0)(g_1*g_2*g_3)(\log A)>0$,
+where $g_j(u)=e^u w_j(e^u)$.
+
+For one excluded coordinate, keep its subsum (uniformly $o(1)$) and
+replace the other two factors as above. Their transforms are integrable, so
+this costs $o(1)$ in the scaled count. There are $O(x)$ triples with repetitions in the support, since fixing
+a repeated prime leaves an interval of bounded length for the third.
+Their scaled weight is $O(L^3/x)$. Shrinking the neighbourhoods and $\eta$ by a diagonal argument proves the claim.
+\end{proof}
+
+\newpage
+\section*{3. Replacing a divisor}
+Choose distinct prime divisors $s,t$ of $n$, different from $P$, with
+$s/x,t/x\to1$ from below. This is possible by Lemma~\ref{support} and the
+prime number theorem, taking intervals approaching $1$ sufficiently slowly.
+For $D\mid n$ put
+\[
+  \cost(D)=x\log\frac{R(n)}{R(n/D)}\le x\log R(D).
+\]
+A replacement $m=(n/D)M$ with $0<\log(D/M)=o(1/x)$ satisfies
+\begin{equation}\label{gain}
+ x\log\frac{R(m)}{R(n/D)}\le \cost(D)+o(1),
+\end{equation}
+by $\sigma(m)<\sigma(n)$. In particular, for positive integers $d$ with
+$D/(d x^3)\to A>1$ along any subsequence,
+\begin{equation}\label{rule}
+                 \liminf\cost(D)\ \ge\ 2+1/A .
+\end{equation}
+Indeed choose constants $c_i>1$ of product $A$, and apply Lemma~\ref{three}
+to $Y=D/d$, excluding all prime factors of $n$ in small fixed neighbourhoods
+of the $c_i x$. Lemma~\ref{support} permits these exclusions. Take
+$M=dq_1q_2q_3$. Since $R$ increases under divisibility, the left side of
+\eqref{gain} is at least $x\sum_i\log(1+1/q_i)\to\sum_i 1/c_i$.
+Now let $c_1,c_2$ decrease to $1$ with $c_3=A/(c_1c_2)$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Pass to a subsequence with $P/x\to\rho\in[1,\infty]$.
+If $2<\rho<\infty$, use $D=Pst$ and $d=2$. The bound
+$\limsup\cost(D)\le 2+1/\rho$ contradicts \eqref{rule} with $A=\rho/2$.
+If $\rho=\infty$ use $d=\lfloor P/(2x)\rfloor$, so $A=2$ and the upper
+bound is $2$. This proves the upper estimate for $P$.
+
+Suppose now that $P^2\mid n$ on an infinite subsequence. With $D=P^2s$,
+\[
+ \limsup\cost(D)\le\lim x\log\big((1+P^{-1}+P^{-2})(1+s^{-1})\big)
+                  =1+1/\rho .
+\]
+For $\rho>1$ this is strictly below $2$, contradicting \eqref{rule} with
+$d=1$. It remains to treat $\rho=1$.
+Here $D\sim x^3$ leaves too little room for three primes above $x$.
+We show that one can also remove a factor $2$ at negligible cost.
+
+Write $a=v_2(n)$. We first show $2^a/x\to\infty$. If $2^a\le Kx$
+on a subsequence, fix $c>1$ sufficiently close to $1$.
+Apply Lemma~\ref{three} to $Y=D/2$ with constants $c,c,1/(2c^2)$,
+excluding the prime factors of $n$ near $cx$ only. In \eqref{gain} take
+$M=2q_1q_2q_3$. We need no coprimality for $q_3$, as omitting it gives a lower bound for $R(m)$. Since $D$ is
+odd and $q_1,q_2$ are new odd primes, the left side is at least
+\[
+  x\sum_{i=1}^2\log(1+1/q_i)
+  +x\log\left(1+\frac{1}{2^{a+2}-2}\right).
+\]
+Its lower limit is at least $2/c+1/(4K)>2$, a contradiction.
+
+Finally $2D\mid n$ for large $n$, and
+\[
+ \cost(2D)-\cost(D)=x\log\left(1+\frac1{2^{a+1}-2}\right)=o(1).
+\]
+Thus $\limsup\cost(2D)\le2$, whereas \eqref{rule} gives at least $5/2$
+with $d=1$ and $A=2$. This eliminates the last case.
+\end{proof}
+
+\newpage
+\section*{4. A record with no prime multiple setting a record}
+On p.~467 of \cite{AE}, Alaoglu and Erd\H{o}s suggested that the property of
+having both a prime multiple and a prime quotient in the same class should
+hold for highly abundant numbers as well. Here the record is for $\sigma(n)$.
+The analogous questions for $\sigma(n)/n$ and for the divisor count are separate.
+
+\begin{thm}
+The least highly abundant $n$ such that $pn$ fails to be highly abundant
+for every prime $p$ is $73080$.
+\end{thm}
+\begin{proof}
+A divisor sieve gives
+\[
+ \max_{m<73080}\sigma(m)=\sigma(70560)=280098
+       <280800=\sigma(73080).
+\]
+Let $n=73080$, $b=55440$ and $k=\lfloor(np-1)/b\rfloor$. Then $kb<np$ and
+\[
+ \sigma(kb)\ge k\sigma(b)\ge(np/b-1)\,232128,
+ \qquad \sigma(np)\le(p+1)\,280800 .
+\]
+Here $k\ge np/b-1$ because $np$ and $b$ are integers. The lower bound exceeds the upper one for $p>1507/74$. For smaller primes
+the following $h<np$ certify $\sigma(h)\ge\sigma(np)$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$p$&$np$&$\sigma(np)$&$h$&$\sigma(h)$\\
+\midrule
+2 &146160 &580320 &138600 &580320\\
+3 &219240 &864000 &218400 &874944\\
+5 &365400 &1450800 &360360 &1572480\\
+7 &511560 &2000700 &498960 &2160576\\
+11 &803880 &3369600 &786240 &3413760\\
+13 &950040 &3931200 &942480 &4178304\\
+17 &1242360 &5054400 &1219680 &5228496\\
+19 &1388520 &5616000 &1386000 &6035328\\
+\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility, the complete record and minimality checks are given
+below in pseudocode. At the end of the nested loops $S[j]=\sigma(j)$
+because each divisor has been added once. There are 127 earlier records.
+\begin{verbatim}
+B = 332640
+S[0..B] = 0
+for d = 1,...,B:
+    for j = d,2d,...,floor(B/d)*d: S[j] += d
+H = {j in [1,B] : S[j] > max(S[0],...,S[j-1])}
+assert max(S[1],...,S[73079]) == 280098
+assert 73080 in H and size(H intersect [1,73079]) == 127
+for k in H with k < 73080:
+    assert some prime p < 100 has p*k in H
+\end{verbatim}
+\end{proof}
+\vspace{-6pt}
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{AE} L. Alaoglu and P. Erd\H{o}s, \href{https://www.renyi.hu/~p_erdos/1944-03.pdf}{On highly composite and similar numbers},
+\emph{Trans. Amer. Math. Soc.} \textbf{56} (1944), 448--469.
+\bibitem{VK} M. J. Mossinghoff, T. S. Trudgian and A. Yang, \href{https://doi.org/10.1007/s40993-023-00498-y}{Explicit zero-free regions for the Riemann zeta-function}, \emph{Res. Number Theory} \textbf{10} (2024), Paper No.~11.
+\bibitem{N} J.-L. Nicolas, \href{https://wwwhomes.uni-bielefeld.de/achim/HCN/hcnrevisited.pdf}{On highly composite numbers}, in \emph{Ramanujan Revisited}, Academic Press, 1988, 215--244.
+\bibitem{T} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, second ed., revised by D. R. Heath-Brown, Clarendon Press, 1986.
+\end{thebibliography}\endgroup
+\end{document}
